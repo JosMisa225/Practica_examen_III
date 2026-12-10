@@ -51,4 +51,11 @@ class AutoController extends Controller
         return response()->json($auto, 200);
 
     }
+
+    public function destroy(int $id) {
+        $auto = Auto::findOrFail($id);
+        $auto->delete(); 
+
+        return response()->noContent();
+    }
 }
