@@ -13,8 +13,8 @@ class EstudianteController extends Controller
         return response() ->json($estudiantes, 200);
     }
 
-    public function show() {
-        $estudiante = Estudiante::findOrFail('id');
+    public function show(int $id) {
+        $estudiante = Estudiante::findOrFail($id);
         return response()->json($estudiante, 200);
     }
 
@@ -32,5 +32,22 @@ class EstudianteController extends Controller
         $estudiante->save();
 
         return response() ->json($estudiante, 201);
+    }
+
+    public function update(Request $request, int $id){
+        $estudiante = Estudiante::findOrFail($id); 
+        $datos = $request->validate([
+            'cuenta' => ['required', 'regex:/^[0-9]{11}$/', Rule::unique('estudiantes', 'cuenta')->ignore($estudiante)], 
+            'nombre' => ['required', 'string', 'max:100'],
+            'carrera' => ['required', 'string', 'max:100'],
+
+        ]);
+
+        $estudiante->carrera = $datos['carrera']; 
+        $estudiante->nombre = $datos['nombre']; 
+        $estudiante->carrera = $datos['carrera']; 
+        $estudiante->save(); 
+
+        return response()->json($estudiante, 200);
     }
 }
