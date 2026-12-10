@@ -12,3 +12,4 @@ Route::get('/hola', function() {
 
 Route::get('/autos', [AutoController::class, 'index']); 
 Route::get('/autos/{id}',[AutoController::class, 'show'])-> whereNumber('id');
+Route::post('/autos', [AutoController::class, 'store']);
