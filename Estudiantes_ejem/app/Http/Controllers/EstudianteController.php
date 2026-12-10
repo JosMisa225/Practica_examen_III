@@ -17,4 +17,20 @@ class EstudianteController extends Controller
         $estudiante = Estudiante::findOrFail('id');
         return response()->json($estudiante, 200);
     }
+
+    public function store(Request $request) {
+        $datos = $request->validate([
+            'cuenta' => ['required', 'regex:/^[0-9]{11}$/', 'unique:estudiantes,cuenta'],
+            'nombre' => ['required', 'string', 'max:100'],
+            'carrera' => ['required', 'string', 'max:100'],
+        ]);
+
+        $estudiante = new Estudiante();
+        $estudiante->cuenta = $datos['cuenta']; 
+        $estudiante->nombre= $datos['nombre'];
+        $estudiante->carrera= $datos['carrera'];
+        $estudiante->save();
+
+        return response() ->json($estudiante, 201);
+    }
 }
