@@ -34,4 +34,21 @@ class AutoController extends Controller
 
         return response() ->json($auto, 201);
     }
+
+    public function update(Request $request, int $id){
+        $auto = Auto::findOrFail($id); 
+        $datos = $request->validate([
+            'placa' => ['required', 'regex:/^[0-9]{6}$/', Rule::unique('autos', 'placa') -> ignore($auto)], 
+            'marca' => ['required', 'string', 'max:100'],
+            'fecha' => ['required', 'date', 'before_or_equal:today'],
+        ]);
+
+        $auto->placa = $datos['placa']; 
+        $auto->marca = $datos['marca'];
+        $auto->fecha = $datos['fecha']; 
+        $auto->save(); 
+
+        return response()->json($auto, 200);
+
+    }
 }
