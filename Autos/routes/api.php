@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AutoController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -8,3 +9,6 @@ Route::get('/hola', function() {
         'mensaje' => 'Hola Mundo desde mi API'
     ]);
 });
+
+Route::get('/autos', [AutoController::class, 'index']); 
+Route::get('/autos/{id}',[AutoController::class, 'show'])-> whereNumber('id');
