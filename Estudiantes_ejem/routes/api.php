@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\EstudianteController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -8,3 +9,6 @@ Route::get('/hola', function() {
         'mensaje' => 'Hola Mundo desde mi API',
     ]);
 });
+
+Route::get('/estudiantes', [EstudianteController::class, 'index']); 
+Route::get('/estudiantes/{id}', [EstudianteController::class, 'show']) -> whereNumber('id');
